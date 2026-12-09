@@ -729,6 +729,7 @@ document.querySelector('.pad').addEventListener('click', function(e){
   function loadTrack(i, play){
     var t = tracks[i];
     if (!t) return;
+    if (!t.blob || !t.blob.size){ setMsg('الملف ده فاضي على الجهاز، شيله وضيفه تاني.'); return; }
     if (objUrl){ URL.revokeObjectURL(objUrl); objUrl = null; }
     try{
       objUrl = URL.createObjectURL(t.blob);
@@ -824,9 +825,9 @@ document.querySelector('.pad').addEventListener('click', function(e){
   pickBtn.addEventListener('click', function(){ fileInput.click(); });
 
   fileInput.addEventListener('change', function(){
-    var files = Array.prototype.slice.call(fileInput.files || []);
+    var files = Array.prototype.slice.call(fileInput.files || []).filter(function(f){ return f && f.size > 0; });
     fileInput.value = '';
-    if (!files.length) return;
+    if (!files.length){ setMsg('الملف اللي اخترته فاضي أو مش مقروء.'); return; }
     var firstNew = tracks.length;
     var saved = 0;
     files.forEach(function(f){
