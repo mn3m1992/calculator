@@ -538,6 +538,7 @@ document.querySelector('.pad').addEventListener('click', function(e){
   var objUrl = null;
   var seeking = false;
   var lastSave = 0;
+  var wantPlay = false;   // a track load that should end up playing
 
   function setMsg(t){ msgEl.textContent = t || ''; }
 
@@ -741,14 +742,21 @@ document.querySelector('.pad').addEventListener('click', function(e){
     updateNow();
     updateSeek();
     updateControls();
-    if (play){
-      var p = audio.play();
-      if (p && p.catch){
-        p.catch(function(){
-          setMsg('المتصفح منع التشغيل التلقائي. دوس زرار التشغيل.');
-          updateControls();
-        });
-      }
+    wantPlay = !!play;
+    if (play) startPlayback();
+  }
+
+  /* play() straight after a src change is often interrupted by the load itself,
+     so a rejected attempt is retried once the file is ready (see 'canplay'). */
+  function startPlayback(){
+    if (!audio.src) return;
+    var p = audio.play();
+    if (p && p.catch){
+      p.catch(function(err){
+        if (err && err.name === 'AbortError') return;
+        if (audio.readyState >= 3) setMsg('المتصفح منع التشغيل. دوس زرار التشغيل.');
+        updateControls();
+      });
     }
   }
 
@@ -764,8 +772,8 @@ document.querySelector('.pad').addEventListener('click', function(e){
   function playCurrent(){
     if (cur < 0 && tracks.length) { playIndex(0); return; }
     if (!audio.src && cur >= 0) { loadTrack(cur, true); return; }
-    var p = audio.play();
-    if (p && p.catch) p.catch(function(){ setMsg('مش قادر أشغّل الملف ده.'); });
+    wantPlay = true;
+    startPlayback();
   }
 
   function toggle(){
@@ -853,6 +861,10 @@ document.querySelector('.pad').addEventListener('click', function(e){
     if (now - lastSave > 2000){ lastSave = now; saveLast(); }
   });
   audio.addEventListener('loadedmetadata', function(){ updateSeek(); });
+  audio.addEventListener('canplay', function(){
+    if (wantPlay && audio.paused) startPlayback();
+  });
+  audio.addEventListener('playing', function(){ wantPlay = false; setMsg(''); updateControls(); });
   audio.addEventListener('durationchange', function(){ updateSeek(); });
   audio.addEventListener('play', function(){ updateControls(); });
   audio.addEventListener('pause', function(){ updateControls(); saveLast(); });
