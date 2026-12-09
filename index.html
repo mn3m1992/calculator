@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>الآلة الحاسبة</title>
+<title>مشغل الأغاني</title>
 <style>
 :root{
   --bg:#000000;
@@ -32,122 +32,6 @@ body{
   -webkit-tap-highlight-color:transparent;
   touch-action:manipulation;
 }
-
-/* view switcher: calculator / music */
-.tabs{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:6px;
-  padding:clamp(6px,2vw,10px) 12px 0;
-  flex:0 0 auto;
-}
-.tab{
-  background:none;
-  border:0;
-  color:#7d7d7d;
-  font:inherit;
-  font-size:13px;
-  line-height:1;
-  padding:8px 12px;
-  border-radius:999px;
-  display:flex;
-  align-items:center;
-  gap:6px;
-  cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-}
-.tab[aria-selected="true"]{color:var(--fg);background:#161616}
-.tab svg{width:15px;height:15px;display:block}
-.tab:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
-
-/* ---- calculator view (unchanged behaviour) ---- */
-#view-calc{
-  flex:1 1 auto;
-  min-height:0;
-  display:flex;
-  flex-direction:column;
-}
-
-/* display: sits at the bottom of a large empty black area */
-#screen{
-  flex:1 1 auto;
-  min-height:0;
-  display:flex;
-  align-items:flex-end;
-  justify-content:flex-end;
-  padding:0 clamp(20px,7vw,32px) clamp(10px,2.4vw,16px);
-  overflow:hidden;
-}
-#disp{
-  display:block;
-  max-width:100%;
-  font-size:clamp(34px,10.6vw,64px);
-  font-weight:300;
-  line-height:1;
-  letter-spacing:-.01em;
-  text-align:right;
-  white-space:nowrap;
-  overflow:hidden;
-}
-
-/* thin separator line above the keypad */
-.sep{
-  height:1px;
-  background:var(--line);
-  margin:0 clamp(18px,6.5vw,26px);
-}
-
-/* keypad: 4 columns, no panels, no button backgrounds */
-.pad{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  padding:clamp(6px,2vw,14px) 0 clamp(10px,3.4vw,24px);
-}
-.key{
-  background:none;
-  border:0;
-  padding:0;
-  margin:0;
-  font:inherit;
-  color:var(--fg);
-  font-size:clamp(22px,6.5vw,32px);
-  font-weight:400;
-  min-height:clamp(60px,19.8vw,84px);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-}
-.key.op,
-.key.fn{color:var(--orange)}
-.key svg{width:clamp(22px,6.7vw,28px);height:auto;display:block}
-.key:active,
-.eq:active{opacity:.55}
-.key.zero{grid-column:span 2}
-
-/* equals: large orange circle in the fourth column */
-.eq{
-  grid-column:4;
-  justify-self:center;
-  align-self:center;
-  width:clamp(52px,16vw,74px);
-  height:clamp(52px,16vw,74px);
-  border:0;
-  border-radius:50%;
-  background:var(--orange);
-  color:#ffffff;
-  font:inherit;
-  font-size:clamp(24px,7vw,34px);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-}
-.key:focus-visible,
-.eq:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 
 /* ---- music view ---- */
 #view-music{
@@ -265,6 +149,10 @@ body{
 }
 .pick svg{width:15px;height:15px;display:block}
 .pick:active{opacity:.6}
+.return-row{display:flex;justify-content:center;flex:0 0 auto}
+.return-list{background:#161616;border:2px solid var(--orange);color:var(--fg);border-radius:999px;padding:11px 20px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.return-list:active{opacity:.6}
+.return-list:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .msg{
   font-size:12.5px;
   color:#ff8a4c;
@@ -340,53 +228,7 @@ body{
 </style>
 </head>
 <body>
-<nav class="tabs" role="tablist" aria-label="الأقسام">
-  <button class="tab" id="tab-calc" role="tab" aria-selected="true" aria-controls="view-calc" data-view="calc">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 7.5h9M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    <span>حاسبة</span>
-  </button>
-  <button class="tab" id="tab-music" role="tab" aria-selected="false" aria-controls="view-music" data-view="music">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5V6.2l9-1.7v12.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.6" cy="18.2" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="15.6" cy="16.7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-    <span>موسيقى</span>
-  </button>
-</nav>
-
-<section id="view-calc" role="tabpanel" aria-labelledby="tab-calc">
-  <main id="screen"><output id="disp">0</output></main>
-  <div class="sep"></div>
-  <div class="pad">
-    <button class="key fn" data-act="clear" aria-label="مسح">AC</button>
-    <button class="key fn" data-act="back" aria-label="حذف">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M9 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9l-6-8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-        <path d="M11.5 9.5l5 5M16.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-      </svg>
-    </button>
-    <button class="key fn" data-act="pct" aria-label="نسبة مئوية">%</button>
-    <button class="key op" data-op="/" aria-label="قسمة">÷</button>
-
-    <button class="key" data-digit="7">7</button>
-    <button class="key" data-digit="8">8</button>
-    <button class="key" data-digit="9">9</button>
-    <button class="key op" data-op="*" aria-label="ضرب">×</button>
-
-    <button class="key" data-digit="4">4</button>
-    <button class="key" data-digit="5">5</button>
-    <button class="key" data-digit="6">6</button>
-    <button class="key op" data-op="-" aria-label="طرح">−</button>
-
-    <button class="key" data-digit="1">1</button>
-    <button class="key" data-digit="2">2</button>
-    <button class="key" data-digit="3">3</button>
-    <button class="key op" data-op="+" aria-label="جمع">+</button>
-
-    <button class="key zero" data-digit="0">0</button>
-    <button class="key" data-digit="." aria-label="فاصلة عشرية">.</button>
-    <button class="eq" data-act="equals" aria-label="يساوي">=</button>
-  </div>
-</section>
-
-<section id="view-music" role="tabpanel" aria-labelledby="tab-music" hidden>
+<main id="view-music">
   <div class="now">
     <div class="now-title" id="nowTitle">مفيش أغنية</div>
     <div class="now-sub" id="nowSub"></div>
@@ -412,96 +254,12 @@ body{
       <span>أضف أغاني</span>
     </button>
   </div>
+  <div class="return-row"><button class="return-list" id="returnList" type="button">الرجوع لقائمة الأغاني</button></div>
   <div class="msg" id="msg" role="status" aria-live="polite"></div>
   <ul class="list" id="list"></ul>
   <input type="file" id="fileInput" accept="audio/*" multiple hidden>
   <audio id="audio" preload="metadata"></audio>
-</section>
-
-<script>
-var disp = document.getElementById('disp');
-var acc = null;   // stored operand
-var op = null;    // pending operator
-var fresh = true; // next digit starts a new number
-
-function fmt(n){
-  if (!isFinite(n)) return 'Error';
-  var s = String(n);
-  if (s.replace(/[-.]/g, '').length > 12) s = String(Number(n.toPrecision(12)));
-  return s;
-}
-
-function inputDigit(ch){
-  var cur = disp.textContent;
-  if (fresh){
-    cur = (ch === '.') ? '0.' : ch;
-    fresh = false;
-  } else if (ch === '.'){
-    if (cur.indexOf('.') !== -1) return;
-    cur = cur + '.';
-  } else {
-    cur = (cur === '0') ? ch : cur + ch;
-  }
-  disp.textContent = cur;
-}
-
-function applyOp(o){
-  if (op !== null && !fresh) compute();
-  acc = parseFloat(disp.textContent) || 0;
-  op = o;
-  fresh = true;
-}
-
-function compute(){
-  if (op === null) return;
-  var y = parseFloat(disp.textContent) || 0;
-  var r = acc;
-  if (op === '+') r = acc + y;
-  else if (op === '-') r = acc - y;
-  else if (op === '*') r = acc * y;
-  else if (op === '/') r = (y === 0) ? NaN : acc / y;
-  disp.textContent = fmt(r);
-  acc = r;
-  op = null;
-  fresh = true;
-}
-
-function clearAll(){
-  acc = null;
-  op = null;
-  fresh = true;
-  disp.textContent = '0';
-}
-
-function back(){
-  if (fresh) return;
-  var cur = disp.textContent.slice(0, -1);
-  if (cur === '' || cur === '-'){
-    cur = '0';
-    fresh = true;
-  }
-  disp.textContent = cur;
-}
-
-function percent(){
-  var v = parseFloat(disp.textContent);
-  if (isNaN(v)) return;
-  disp.textContent = fmt(v / 100);
-  fresh = false;
-}
-
-document.querySelector('.pad').addEventListener('click', function(e){
-  var b = e.target.closest('button');
-  if (!b) return;
-  var d = b.dataset;
-  if (d.digit !== undefined) inputDigit(d.digit);
-  else if (d.op) applyOp(d.op);
-  else if (d.act === 'clear') clearAll();
-  else if (d.act === 'back') back();
-  else if (d.act === 'pct') percent();
-  else if (d.act === 'equals') compute();
-});
-</script>
+</main>
 
 <script>
 /* ================= music player (local audio files) ================= */
@@ -509,11 +267,6 @@ document.querySelector('.pad').addEventListener('click', function(e){
   var DB_NAME = 'calc-music';
   var DB_STORE = 'tracks';
   var LS_LAST = 'calc.music.last.v1';
-  var LS_VIEW = 'calc.music.view.v1';
-
-  var viewCalc = document.getElementById('view-calc');
-  var viewMusic = document.getElementById('view-music');
-  var tabs = document.querySelectorAll('.tab');
   var listEl = document.getElementById('list');
   var nowEl = document.getElementById('nowTitle');
   var subEl = document.getElementById('nowSub');
@@ -527,6 +280,7 @@ document.querySelector('.pad').addEventListener('click', function(e){
   var pickBtn = document.getElementById('pickBtn');
   var fileInput = document.getElementById('fileInput');
   var audio = document.getElementById('audio');
+  var returnListBtn = document.getElementById('returnList');
 
   var ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
   var ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
@@ -602,22 +356,6 @@ document.querySelector('.pad').addEventListener('click', function(e){
         localStorage.removeItem(LS_LAST);
       }
     }catch(e){}
-  }
-
-  /* ---------- views ---------- */
-  function showView(name, remember){
-    var music = (name === 'music');
-    viewCalc.hidden = music;
-    viewMusic.hidden = !music;
-    for (var i = 0; i < tabs.length; i++){
-      tabs[i].setAttribute('aria-selected', String(tabs[i].dataset.view === name));
-    }
-    if (remember !== false){
-      try{ localStorage.setItem(LS_VIEW, name); }catch(e){}
-    }
-  }
-  for (var i = 0; i < tabs.length; i++){
-    tabs[i].addEventListener('click', function(){ showView(this.dataset.view); });
   }
 
   /* ---------- rendering ---------- */
@@ -894,16 +632,13 @@ document.querySelector('.pad').addEventListener('click', function(e){
   btnPlay.addEventListener('click', toggle);
   btnNext.addEventListener('click', next);
   btnPrev.addEventListener('click', prev);
+  returnListBtn.addEventListener('click', function(){ listEl.scrollTo({top: 0, behavior: 'smooth'}); });
 
   /* ---------- boot ---------- */
   renderList();
   updateNow();
   updateControls();
   setupSessionHandlers();
-
-  var savedView = 'calc';
-  try{ savedView = localStorage.getItem(LS_VIEW) || 'calc'; }catch(e){}
-  showView(savedView === 'music' ? 'music' : 'calc', false);
 
   openDB().then(function(d){
     db = d;
