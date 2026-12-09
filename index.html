@@ -85,6 +85,7 @@ body{
 }
 .key.op,
 .key.fn{color:var(--orange)}
+.key svg{width:clamp(22px,6.7vw,28px);height:auto;display:block}
 .key:active,
 .eq:active{opacity:.55}
 .key.zero{grid-column:span 2}
@@ -117,7 +118,12 @@ body{
 <div class="sep"></div>
 <div class="pad">
   <button class="key fn" data-act="clear" aria-label="مسح">AC</button>
-  <button class="key fn" data-act="back" aria-label="حذف">⌫</button>
+  <button class="key fn" data-act="back" aria-label="حذف">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M9 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9l-6-8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M11.5 9.5l5 5M16.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg>
+  </button>
   <button class="key fn" data-act="pct" aria-label="نسبة مئوية">%</button>
   <button class="key op" data-op="/" aria-label="قسمة">÷</button>
 
