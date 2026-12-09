@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الآلة الحاسبة</title>
+<style>
+body { background:#111; padding:12px; font-family:sans-serif; margin:0; }
+#disp { background:#222; color:#4ade80; font-size:34px; padding:12px; text-align:right; border-radius:10px; margin-bottom:10px; min-height:50px; word-break:break-all; }
+button { width:62px; height:52px; font-size:20px; margin:3px; border:none; border-radius:10px; background:#eee; }
+button:active { background:#4ade80; }
+</style>
+</head>
+<body>
+<div id="disp"></div>
+<button onclick="disp.textContent=''">C</button>
+<button onclick="disp.textContent = disp.textContent.slice(0,-1)">⌫</button>
+<button onclick="disp.textContent += '1'">1</button>
+<button onclick="disp.textContent += '2'">2</button>
+<button onclick="disp.textContent += '3'">3</button>
+<button onclick="disp.textContent += '4'">4</button>
+<button onclick="disp.textContent += '5'">5</button>
+<button onclick="disp.textContent += '6'">6</button>
+<button onclick="disp.textContent += '7'">7</button>
+<button onclick="disp.textContent += '8'">8</button>
+<button onclick="disp.textContent += '9'">9</button>
+<button onclick="disp.textContent += '0'">0</button>
+<button onclick="disp.textContent += '.'">.</button>
+<button onclick="a = disp.textContent; op = '+'; disp.textContent=''">+</button>
+<button onclick="a = disp.textContent; op = '-'; disp.textContent=''">−</button>
+<button onclick="a = disp.textContent; op = '*'; disp.textContent=''">×</button>
+<button onclick="a = disp.textContent; op = '/'; disp.textContent=''">÷</button>
+<button onclick="calc()">=</button>
+<script>
+function calc(){
+  var x = Number(a), y = Number(disp.textContent), r = x + y;
+  if (op === '-') r = x - y;
+  if (op === '*') r = x * y;
+  if (op === '/') r = x / y;
+  disp.textContent = r;
+}
+</script>
+</body>
+</html>
