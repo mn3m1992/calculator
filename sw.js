@@ -1,4 +1,4 @@
-const CACHE = 'calc-v3';
+const CACHE = 'calc-v4';
 const ASSETS = [
   '/calculator/',
   '/calculator/index.html',
@@ -16,23 +16,18 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  if (url.origin !== self.location.origin) return;            // let YouTube and other origins go straight to the network
-  // navigations: network first, so an installed copy picks up a new build on the next open
+  if (url.origin !== self.location.origin) return;
   if (e.request.mode === 'navigate') {
-    e.respondWith(
-      fetch(e.request).then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
-        return res;
-      }).catch(() => caches.match(e.request).then(hit => hit || caches.match('/calculator/index.html')))
-    );
-    return;
-  }
-  e.respondWith(
-    caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
+    e.respondWith(fetch(e.request).then(res => {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
       return res;
-    }).catch(() => caches.match('/calculator/index.html')))
-  );
+    }).catch(() => caches.match(e.request).then(hit => hit || caches.match('/calculator/index.html'))));
+    return;
+  }
+  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
+    const copy = res.clone();
+    caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+    return res;
+  }).catch(() => caches.match('/calculator/index.html'))));
 });
